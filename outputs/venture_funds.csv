@@ -1,0 +1,47 @@
+fund,vintage,label_manager,strategy_group,region,paid_in,distributions,nav,dpi,tvpi,early_life_flag
+"Insight Venture Partners IX, L.P.",2015,Insight Partners,growth,US,105668637,287819011,131463442,2.7238,3.9679,False
+"Insight Venture Partners X, L.P.",2018,Insight Partners,growth,US,261808718,307969115,410780272,1.1763,2.7453,False
+"TCV X, L.P.",2019,TCV,growth,US,131366092,114386012,261526351,0.8707,2.8616,False
+"Summit Partners Growth Equity Fund X-A, L.P.",2020,Summit Partners,growth,US,252982330,103656914,279913211,0.4097,1.5162,False
+"TCV XI, L.P.",2021,TCV,growth,US,257507701,21131665,256686633,0.0821,1.0789,True
+"Lightspeed Venture Partners Select V, L.P.",2022,Lightspeed,growth,US,96500000,0,179153201,0.0000,1.8565,True
+"Summit Partners Growth Equity Fund XI-A, L.P.",2022,Summit Partners,growth,US,229714790,1629711,259647729,0.0071,1.1374,True
+"Tiger Global Private Investment Partners XV, L.P.",2022,Tiger Global,growth,US,292500000,0,255221789,0.0000,0.8726,True
+BVP Forge Institutional L.P.,2023,Bessemer Venture Partners,growth,US,33335580,0,40240892,0.0000,1.2071,True
+Forbion Growth Opportunities Fund II Cooperatief U.A.,2023,Forbion,growth,Europe,12434377,12792140,7223471,1.0288,1.6097,True
+"Thrive Capital Partners VIII Growth, L.P.",2023,Thrive Capital,growth,US,298030091,84240362,720897549,0.2827,2.7015,True
+"Balderton Capital Growth II, S.L.P.",2024,Balderton Capital,growth,Europe,34049352,0,40743269,0.0000,1.1966,True
+Forbion Growth Opportunities Fund III Co?peratief U.A.,2024,Forbion,growth,Europe,165560667,35439178,210646532,0.2141,1.4864,True
+"Thrive Capital Partners IX Growth, L.P.",2024,Thrive Capital,growth,US,288562900,0,549981440,0.0000,1.9059,True
+"Thrive Capital Partners Opportunity Fund, L.P.",2024,Thrive Capital,growth,US,137249181,0,310354914,0.0000,2.2613,True
+"Lightspeed Venture Partners Select VI, L.P.",2025,Lightspeed,growth,US,45625000,166609,77985503,0.0037,1.7129,True
+"Thrive Capital Partners X Growth, L.P.",2026,Thrive Capital,growth,US,65850608,0,136291338,0.0000,2.0697,True
+"Thrive Capital Partners X Opportunity Fund, L.P.",2026,Thrive Capital,growth,US,168554298,0,361094907,0.0000,2.1423,True
+"California Community Venture Fund, LLC",2003,CalPERS programme,venture,US,100067655,90254906,664201,0.9019,0.9086,False
+"California Emerging Ventures IV, LLC",2006,CalPERS programme,venture,US,489297339,875394336,33045602,1.7891,1.8566,False
+AACP India Venture Investors A,2007,AACP,venture,Asia,5225777,5866067,0,1.1225,1.1225,False
+"HongShan Capital Venture Fund IX, L.P.",2022,HongShan,venture,Asia,19383674,2805947,24695598,0.1448,1.4188,True
+"Lightspeed Venture Partners XIV-A (Inception), L.P.",2022,Lightspeed,venture,US,40275000,0,105386536,0.0000,2.6167,True
+"Lightspeed Venture Partners XIV-B (Ignite), L.P.",2022,Lightspeed,venture,US,51150000,0,106535043,0.0000,2.0828,True
+"Bain Capital Venture Coinvestment Fund IV, L.P.",2023,Bain Capital Ventures,venture,US,123000000,0,146175344,0.0000,1.1884,True
+"Bain Capital Venture Fund 2022, L.P.",2023,Bain Capital Ventures,venture,US,106135572,0,156586885,0.0000,1.4753,True
+Forbion Ventures Fund VI Cooperatief U.A.,2023,Forbion,venture,Europe,91280960,32183852,110308927,0.3526,1.5610,True
+"General Catalyst Group XI - Health Assurance, L.P.",2023,General Catalyst,venture,US,186286867,0,250586800,0.0000,1.3452,True
+"Lux Ventures VIII, L.P.",2023,Lux Capital,venture,US,255000000,7699655,533935311,0.0302,2.1241,True
+"SignalFire Sage Fund, L.P.",2023,SignalFire,venture,US,90384585,0,119215447,0.0000,1.3190,True
+"Balderton Capital IX, S.L.P.",2024,Balderton Capital,venture,Europe,22901347,0,32482776,0.0000,1.4184,True
+Bessemer Venture Partners XII Institutional L.P.,2024,Bessemer Venture Partners,venture,US,66459675,440119,82837443,0.0066,1.2531,True
+Forbion Ventures Fund VII Co?peratief U.A.,2024,Forbion,venture,Europe,68443717,183920,74071328,0.0027,1.0849,True
+"General Catalyst Group XII - Creation, L.P.",2024,General Catalyst,venture,US,165651645,242490,290011773,0.0015,1.7522,True
+"General Catalyst Group XII - Endurance, L.P.",2024,General Catalyst,venture,US,254626531,993089,386461643,0.0039,1.5217,True
+"General Catalyst Group XII - Health Assurance, L.P.",2024,General Catalyst,venture,US,83110796,4358,94746561,0.0001,1.1401,True
+"General Catalyst Group XII - Ignition, L.P.",2024,General Catalyst,venture,US,146113877,148420,221720795,0.0010,1.5185,True
+"SignalFire Seed Fund V, L.P.",2024,SignalFire,venture,US,31505015,0,31292154,0.0000,0.9932,True
+"SignalFire XIR Venture Fund II, L.P.",2024,SignalFire,venture,US,20727251,0,18162610,0.0000,0.8763,True
+"B Capital MESA Venture Fund I, L.P.",2025,B Capital,venture,Asia,3524500,0,1709474,0.0000,0.4850,True
+"Lightspeed Venture Partners XV-A (Inception), L.P.",2025,Lightspeed,venture,US,16335000,55839,16341308,0.0034,1.0038,True
+"Lightspeed Venture Partners XV-B (Ignite), L.P.",2025,Lightspeed,venture,US,27830000,69205,39195182,0.0025,1.4109,True
+"SignalFire Early Fund IV, L.P.",2025,SignalFire,venture,US,45141514,0,43794232,0.0000,0.9702,True
+"SignalFire Eureka Fund, L.P.",2025,SignalFire,venture,US,115237485,0,117629767,0.0000,1.0208,True
+"Thrive Capital Partners IX, L.P.",2025,Thrive Capital,venture,US,47982672,0,85039286,0.0000,1.7723,True
+"Lux Ventures IX, L.P.",2026,Lux Capital,venture,US,47125000,0,47615841,0.0000,1.0104,True

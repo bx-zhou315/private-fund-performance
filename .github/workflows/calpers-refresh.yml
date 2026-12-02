@@ -1,0 +1,64 @@
+name: Check for a new CalPERS quarter
+
+# Runs on the 3rd of each month. CalPERS publishes with about a two-quarter delay, so
+# most runs confirm that the saved snapshot still matches the live pages. When a newer
+# quarter appears, the job rolls every fund forward and opens an issue for review.
+on:
+  schedule:
+    - cron: '23 6 3 * *'
+  workflow_dispatch:
+    inputs:
+      archive:
+        description: 'Optional Internet Archive timestamp (e.g. 20260818) to fetch an earlier snapshot'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install
+        run: python -m pip install -r requirements.txt
+      - name: Download the CalPERS tables
+        id: fetch
+        env:
+          ARCHIVE: ${{ inputs.archive }}
+        run: |
+          out="$RUNNER_TEMP/snapshots"
+          if [ -n "$ARCHIVE" ]; then
+            python src/fetch_calpers.py --archive "$ARCHIVE" --out "$out"
+          else
+            python src/fetch_calpers.py --out "$out"
+          fi
+          echo "folder=$(ls -d "$out"/*/ | head -1)" >> "$GITHUB_OUTPUT"
+      - name: Compare with the saved snapshots
+        id: check
+        env:
+          SUMMARY: ${{ runner.temp }}/summary.md
+        run: |
+          cd src
+          python check_snapshot.py "${{ steps.fetch.outputs.folder }}"
+      - name: Job summary
+        if: always()
+        run: cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calpers-snapshot
+          path: ${{ runner.temp }}/snapshots
+      - name: Open an issue for a new quarter
+        if: steps.check.outputs.status == 'new' && inputs.archive == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "New CalPERS snapshot: ${{ steps.check.outputs.as_of }}" \
+            --body-file "$RUNNER_TEMP/summary.md"
