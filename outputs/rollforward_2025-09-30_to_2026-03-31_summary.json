@@ -1,0 +1,22 @@
+{
+  "opening": "2025-09-30",
+  "closing": "2026-03-31",
+  "funds": {
+    "in both": 510,
+    "new": 41,
+    "dropped": 14
+  },
+  "flags": {
+    "paid_in_fell": 12,
+    "distributions_fell": 2,
+    "commitment_small_change": 59,
+    "commitment_large_change": 54,
+    "possible_partial_sale": 10,
+    "vintage_changed": 1,
+    "no_movement_with_nav": 4,
+    "dropped_with_nav": 14,
+    "possible_rename": 11,
+    "near_name_match": 4
+  },
+  "funds_to_review": 144
+}

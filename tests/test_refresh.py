@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from analyse import add_metrics, load_source
 from fetch_calpers import HEADER, parse
-from rollforward import bridge, roll
+from rollforward import bridge, load, roll
 from venture import label
 
 ROW = ("<tr><td> Example Fund, L.P. </td><td>2024</td><td>$600,000,000</td><td>$243,895,444</td>"
@@ -59,6 +59,26 @@ class RollForwardTests(unittest.TestCase):
         table, _ = roll(frame(), closing)
         self.assertEqual(sorted(table["status"]), ["dropped", "in both", "new"])
         self.assertTrue(table.set_index("fund").loc["B", "dropped_with_nav"])
+
+    def test_near_match_and_partial_sale(self):
+        opening = frame(fund=["Fund Cooperatief U.A.", "B"], match_name=["fund cooperatief u.a.", "b"],
+                        commitment=[100, 100])
+        closing = frame(fund=["Fund Co?peratief U.A.", "B"], match_name=["fund co?peratief u.a.", "b"],
+                        commitment=[100, 50], distributions=[20, 40], distributions_plus_nav=[120, 45])
+        table, _ = roll(opening, closing)
+        self.assertEqual(table["status"].tolist().count("in both"), 2)
+        self.assertTrue(table.set_index("fund").loc["Fund Co?peratief U.A.", "near_name_match"])
+        sold = table.set_index("fund").loc["B"]
+        self.assertTrue(sold.possible_partial_sale)
+        self.assertEqual(sold.value_change, -55 + 40)
+
+
+    def test_saved_snapshots(self):
+        root = Path(__file__).resolve().parents[1]
+        table, _ = roll(load(root / "data/snapshots/2025-09-30"), load(root / "data"))
+        self.assertEqual(int(table["review"].sum()), 144)
+        self.assertEqual(int(table["possible_partial_sale"].sum()), 10)
+        self.assertEqual(len(bridge(table)), 2)  # bridge() raises if a programme does not close
 
 
 class LabelTests(unittest.TestCase):

@@ -11,6 +11,8 @@ Usage:
 """
 import argparse
 import json
+import re
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import pandas as pd
@@ -18,6 +20,7 @@ import pandas as pd
 from analyse import DATE, MONEY, ROOT, SCHEMA
 
 TOLERANCE = 1  # US$; amounts are published in whole dollars
+NEAR_MATCH = 0.9  # name similarity needed to pair funds with the same programme and vintage
 
 
 def load(folder):
@@ -52,8 +55,32 @@ def as_of(folder):
     raise ValueError(f"No manifest.json in {folder}")
 
 
+def compact(name):
+    return re.sub(r"[^a-z0-9]", "", name)
+
+
+def pair_near_matches(opening, closing):
+    """Second pass: pair unmatched funds with the same programme and vintage whose names
+    differ only by a garbled character or punctuation (e.g. 'Cooperatief' / 'Co?peratief')."""
+    unmatched_open = opening[~opening["match_name"].isin(closing["match_name"])]
+    unmatched_close = closing[~closing["match_name"].isin(opening["match_name"])]
+    renamed = {}
+    for row in unmatched_close.itertuples():
+        candidates = unmatched_open[unmatched_open["program"].eq(row.program)
+                                    & unmatched_open["vintage"].eq(row.vintage)]
+        scores = {c.match_name: SequenceMatcher(None, compact(c.match_name), compact(row.match_name)).ratio()
+                  for c in candidates.itertuples() if c.match_name not in renamed.values()}
+        if scores and max(scores.values()) >= NEAR_MATCH:
+            renamed[row.match_name] = max(scores, key=scores.get)
+    closing = closing.copy()
+    closing["matched_by"] = closing["match_name"].map(lambda n: "near match" if n in renamed else "name")
+    closing["match_name"] = closing["match_name"].replace(renamed)
+    return closing
+
+
 def roll(opening, closing):
     keys = ["program", "match_name"]
+    closing = pair_near_matches(opening, closing)
     merged = opening.merge(closing, on=keys, how="outer", suffixes=("_open", "_close"), indicator=True)
     merged["status"] = merged["_merge"].map(
         {"both": "in both", "left_only": "dropped", "right_only": "new"}).astype(str)
@@ -63,16 +90,32 @@ def roll(opening, closing):
     merged["new_distributions"] = merged["distributions_close"] - merged["distributions_open"]
     merged["value_change"] = (merged["nav_close"] - merged["nav_open"]
                               - merged["new_paid_in"] + merged["new_distributions"])
+    commitment_change = merged["commitment_close"] / merged["commitment_open"] - 1
+    # Funds still listed under the old name in one snapshot and a new name in the other:
+    # same programme and vintage, one dropped and one new. Flagged for a person to confirm.
+    dropped, new = merged[merged["status"].eq("dropped")], merged[merged["status"].eq("new")]
+    vintage_pairs = set(zip(dropped["program"], dropped["vintage_open"])) & set(zip(new["program"], new["vintage_close"]))
+    vintage_of = merged["vintage_close"].fillna(merged["vintage_open"])
     checks = {
         "paid_in_fell": both & merged["new_paid_in"].lt(-TOLERANCE),
         "distributions_fell": both & merged["new_distributions"].lt(-TOLERANCE),
-        "commitment_changed": both & (merged["commitment_close"] - merged["commitment_open"]).abs().gt(TOLERANCE),
+        # Small moves are typical of non-dollar funds translated at a new exchange rate.
+        "commitment_small_change": both & commitment_change.abs().gt(0) & commitment_change.abs().le(.05)
+        & (merged["commitment_close"] - merged["commitment_open"]).abs().gt(TOLERANCE),
+        "commitment_large_change": both & commitment_change.abs().gt(.05),
+        # A cut commitment, a jump in distributions and a fall in NAV together look like
+        # part of the LP interest being sold.
+        "possible_partial_sale": both & commitment_change.le(-.10) & merged["new_distributions"].gt(0)
+        & merged["nav_close"].lt(merged["nav_open"]),
         "vintage_changed": both & merged["vintage_open"].ne(merged["vintage_close"]),
         "no_movement_with_nav": both & merged["nav_close"].gt(0)
         & (merged["paid_in_close"] - merged["paid_in_open"]).abs().le(TOLERANCE)
         & (merged["distributions_close"] - merged["distributions_open"]).abs().le(TOLERANCE)
         & (merged["distributions_plus_nav_close"] - merged["distributions_plus_nav_open"]).abs().le(TOLERANCE),
         "dropped_with_nav": merged["status"].eq("dropped") & merged["nav_open"].gt(0),
+        "possible_rename": merged["status"].isin(["dropped", "new"])
+        & pd.Series(list(zip(merged["program"], vintage_of)), index=merged.index).isin(vintage_pairs),
+        "near_name_match": both & merged["matched_by"].eq("near match"),
     }
     for name, mask in checks.items():
         merged[name] = mask

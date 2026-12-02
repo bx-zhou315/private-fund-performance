@@ -9,6 +9,7 @@ Each run writes <out>/<as-of date>/source_rows.tsv with the same columns as
 data/source_rows.tsv, plus a manifest recording where and when the table came from.
 """
 import argparse
+import gzip
 import json
 import re
 import sys
@@ -26,7 +27,7 @@ PAGES = {
 }
 HEADER = ["Fund", "Vintage Year", "Capital Committed", "Cash In", "Cash Out",
           "Cash Out & Remaining Value", "Net IRR", "Investment Multiple"]
-AS_OF = re.compile(r"[Aa]s of ([A-Z][a-z]+ \d{1,2}, \d{4})")
+AS_OF = re.compile(r"[Aa]s\s+of\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4})")
 
 
 class TableParser(HTMLParser):
@@ -69,7 +70,11 @@ def get(url, attempts=3):
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
-                return response.read().decode("utf-8", errors="replace")
+                body = response.read()
+                # Internet Archive "id_" captures keep the original gzip encoding.
+                if body[:2] == b"\x1f\x8b":
+                    body = gzip.decompress(body)
+                return body.decode("utf-8", errors="replace")
         except OSError:
             if attempt == attempts - 1:
                 raise
@@ -82,7 +87,7 @@ def parse(html):
     found = AS_OF.search(" ".join(parser.text))
     if not found:
         raise ValueError("No 'as of' date found on the page")
-    as_of = datetime.strptime(found.group(1), "%B %d, %Y").date().isoformat()
+    as_of = datetime.strptime(" ".join(found.group(1).split()), "%B %d, %Y").date().isoformat()
     body = [row for row in parser.rows if row != HEADER]
     if any(len(row) != len(HEADER) for row in body):
         raise ValueError("A table row does not have eight columns")
