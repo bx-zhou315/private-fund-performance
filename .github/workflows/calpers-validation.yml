@@ -11,6 +11,7 @@ on:
       - 'tests/**'
       - 'requirements.txt'
       - '.github/workflows/calpers-validation.yml'
+      - '.github/workflows/calpers-refresh.yml'
   workflow_dispatch:
 
 permissions:
@@ -48,6 +49,8 @@ jobs:
           python src/analyse.py
           python src/check_pilot.py
           python src/cashflows.py
+          python src/venture.py
+          python src/rollforward.py data/snapshots/2025-09-30 data
           python -m unittest discover -s tests
       - name: Reconcile PostgreSQL exports and build the Power BI Project
         run: |

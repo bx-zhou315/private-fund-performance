@@ -1,0 +1,12 @@
+{
+  "as_of": "2025-09-30",
+  "retrieved_utc": "2026-12-02T12:11:27Z",
+  "rows": {
+    "private_equity": 462,
+    "private_debt": 62
+  },
+  "sources": {
+    "private_equity": "https://web.archive.org/web/20260818085250id_/https://www.calpers.ca.gov/investments/about-investment-office/investment-organization/pep-fund-performance-print",
+    "private_debt": "https://web.archive.org/web/20260818085250id_/https://www.calpers.ca.gov/investments/about-investment-office/investment-organization/private-debt-performance/printfunds"
+  }
+}
