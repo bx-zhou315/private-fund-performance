@@ -191,7 +191,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Track record and eligible same-programme, same-vintage peers'"
+                  "Value": "'Track record and same-vintage peers'"
                 }
               }
             },

@@ -70,7 +70,7 @@ footer a{color:var(--teal)}
     </div>
   </div>
   <div class="panel"><h3>Data quality by programme</h3><div class="scroll"><table id="quality"></table></div></div>
-  <p class="footnote">Vintage is the year of CalPERS’ first cash flow. Medians include early-life funds when the ratio can be computed.</p>
+  <p class="footnote">Vintage is the year of CalPERS’ first cash flow. Medians include young funds.</p>
 </section>
 <section id="manager" role="tabpanel" aria-labelledby="tab-manager" hidden>
   <div class="section-head">
@@ -81,19 +81,19 @@ footer a{color:var(--teal)}
   <div class="panel"><div class="figure-head"><h3>Distributed and unrealised value per dollar paid in</h3><div class="legend" id="value-legend"></div></div>
     <canvas id="manager-chart" role="img" aria-label="Stacked columns of distributed and residual value for each selected case-study fund"></canvas></div>
   <div class="panel"><h3>Track record and eligible peers</h3><div class="scroll"><table id="track"></table></div></div>
-  <p class="footnote">Peer groups match programme and vintage. Early-life funds remain visible. Quartiles require at least eight eligible funds.</p>
+  <p class="footnote">Peers share the same programme and vintage. Quartiles are shown only for groups of at least eight funds; young funds are shown but not ranked.</p>
 </section>
 <section id="timing" role="tabpanel" aria-labelledby="tab-timing" hidden>
-  <div class="section-head"><div><h2>Distribution timing</h2><p class="sub">Illustrative Takahashi–Alexander-style scenario model</p></div></div>
+  <div class="section-head"><div><h2>Distribution timing</h2><p class="sub">Takahashi–Alexander model with made-up cash flows</p></div></div>
   <div id="cash-kpis" class="kpis"></div>
-  <div class="finding"><strong>Same proceeds, weaker annualised return.</strong> Moving all distributions back one year leaves TVPI at 2.11x and pushes benchmark-relative performance below 1.0x.</div>
+  <div class="finding"><strong>Same money back, lower return.</strong> Paying every distribution a year later leaves TVPI at 2.11x, but the fund now trails the S&amp;P 500.</div>
   <div class="panel"><div class="figure-head"><h3>Cumulative net cash flow per 100 committed</h3><div id="timing-legend" class="legend"></div></div>
     <canvas id="timing-chart" class="tall" role="img" aria-label="Cumulative net cash flows for the base and one-year delayed distribution scenarios"></canvas></div>
   <div class="panel"><h3>Scenario comparison against the S&amp;P 500 total-return benchmark</h3><div class="scroll"><table id="scenario-results"></table></div></div>
-  <p class="footnote">Calls and nominal distributions are identical in both scenarios. Figures use modelled cash flows. Delayed interim NAV is unavailable.</p>
+  <p class="footnote">Both cases call and pay out the same amounts. Only the timing of distributions changes.</p>
 </section>
 </main>
-<footer>Interactive browser companion to the Power BI project. <a href="https://github.com/bx-zhou315/private-fund-performance/tree/calpers-powerbi">Project methodology and source</a></footer>
+<footer>Browser version of the Power BI report. <a href="https://github.com/bx-zhou315/private-fund-performance">Code and notes on GitHub</a></footer>
 <script id="snapshot" type="application/json">/* SNAPSHOT_DATA */</script>
 <script>
 "use strict";

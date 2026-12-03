@@ -326,8 +326,8 @@ def make_report():
         projection("Programme", "Programme"), projection("Funds", "Multiple Check"),
         projection("Funds", "Fund Count", "Measure"), projection("Funds", "IRR Flags", "Measure"),
         projection("Funds", "IRR Available", "Measure"),
-    ]}, title="Reported multiple reconciliation and usable IRR coverage")
-    note("portfolio", "Cohorts include early-life funds with computable ratios. Hover for sample size. Vintage is CalPERS’ first cash-flow year.")
+    ]}, title="Multiples checked against CalPERS and IRRs available")
+    note("portfolio", "Medians include young funds. Hover over a point to see how many funds it covers. Vintage is the year of CalPERS’ first cash flow.")
 
     header("manager", "Manager due diligence",
            "Advent Global Private Equity and Ares Senior Direct Lending  •  Eight case-study funds")
@@ -341,11 +341,11 @@ def make_report():
     visual("manager", "track record", "tableEx", (24, 470, 1392, 257), {"Values": [
         projection("Case Funds", name) for name in ("Fund", "Vintage", "DPI", "RVPI", "TVPI",
           "Realised Share", "Peer n", "Peer Median TVPI", "Quartile", "Review Status")
-    ]}, title="Track record and eligible same-programme, same-vintage peers", sort=field("Case Funds", "Vintage"))
-    note("manager", "Peer quartiles require eight eligible funds. Early-life funds stay visible for context and have no peer rank.")
+    ]}, title="Track record and same-vintage peers", sort=field("Case Funds", "Vintage"))
+    note("manager", "Quartiles are shown only for groups of at least eight funds. Young funds are shown but not ranked.")
 
     header("cashflow", "Distribution timing",
-           "Illustrative Takahashi–Alexander-style model  •  Base case vs distributions one year later")
+           "Takahashi–Alexander model with made-up cash flows  •  Base case vs distributions one year later")
     for i, measure in enumerate(("Base XIRR", "Delayed XIRR", "XIRR Change")):
         card("cashflow", measure, 24 + 469 * i, 120, "Scenario", measure, 452)
     visual("cashflow", "cashflow", "lineChart", (24, 237, 1392, 330), {
@@ -357,7 +357,7 @@ def make_report():
         projection("Scenario", name) for name in ("Scenario", "XIRR", "TVPI", "KS PME", "Direct Alpha",
                                                    "Funding Trough", "Terminal NAV")
     ]}, title="Scenario results  •  S&P 500 total-return benchmark", sort=field("Scenario", "Scenario"))
-    note("cashflow", "Calls and nominal proceeds are identical. Delayed interim NAV is unavailable. This model uses illustrative cash flows.")
+    note("cashflow", "Both cases call and pay out the same amounts. Only the timing of distributions changes.")
 
 
 def make_preview(funds, cohorts, cashflows, results):

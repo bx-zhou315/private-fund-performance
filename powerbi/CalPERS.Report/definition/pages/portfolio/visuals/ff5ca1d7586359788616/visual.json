@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cohorts include early-life funds with computable ratios. Hover for sample size. Vintage is CalPERS’ first cash-flow year.",
+                    "value": "Medians include young funds. Hover over a point to see how many funds it covers. Vintage is the year of CalPERS’ first cash flow.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

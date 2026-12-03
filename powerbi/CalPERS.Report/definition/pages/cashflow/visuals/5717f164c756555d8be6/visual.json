@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Calls and nominal proceeds are identical. Delayed interim NAV is unavailable. This model uses illustrative cash flows.",
+                    "value": "Both cases call and pay out the same amounts. Only the timing of distributions changes.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
