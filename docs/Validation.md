@@ -1,33 +1,40 @@
 # Validation notes
 
-The report uses the saved 31 March 2026 CalPERS snapshot. Source-row checks reconcile saved table text and derived records. The cash-flow checks use the original project’s illustrative quarterly series.
+These are the checks I run on the 31 March 2026 CalPERS tables and on the cash-flow model.
 
 | Check | Result |
 | --- | ---: |
-| Source records with distinct programme and source-row keys | 551 |
-| Private equity / private debt records | 485 / 66 |
-| Recalculated TVPI within 0.05x of the reported multiple | 407 of 407 |
-| Maximum absolute difference | 0.049975x |
-| Records without a comparable reported multiple | 144 |
-| Zero paid-in record whose ratios stay blank | 1 |
-| Debt IRRs flagged for review | 6, all in the 2020 vintage |
-| Descriptive programme–vintage cohorts | 33 |
-| Records with an eligible sample quartile | 145 |
-| Base / delayed cash-flow observations, with the opening zero row | 41 / 45 |
+| Fund records (private equity / private debt) | 551 (485 / 66) |
+| Recalculated TVPI within 0.05x of CalPERS' multiple | 407 of 407 |
+| Largest difference | 0.049975x |
+| Records where CalPERS shows "N/M" instead of a multiple | 144 |
+| Record with no capital paid in (ratios left blank) | 1 |
+| Debt IRRs flagged for review | 6, all 2020 vintage |
+| Programme–vintage groups | 33 |
+| Funds with a peer quartile (groups of eight or more) | 145 |
 
-The six flagged IRRs are each reported as 0.1% alongside a 1.2x–1.6x reported multiple. The review flag preserves the published value and excludes it from the usable IRR count. Fund-level cash-flow dates would be needed to establish what explains the combination.
+## The six flagged IRRs
 
-| Illustrative metric | Base case | Distributions one year later |
+Each shows a 0.1% IRR next to a multiple of 1.2x–1.6x. Blackstone Real Estate Debt Strategies IV has already paid back 1.03x of the capital called, so its IRR can't be close to zero. CalPERS marks these vintages as "not meaningful" in a footnote, so the 0.1% looks like a placeholder. I keep the published value, flag it, and leave it out of the IRR counts.
+
+## Cash-flow model
+
+| Per $100 committed | Base case | Distributions one year later |
 | --- | ---: | ---: |
 | XIRR | 14.99% | 12.43% |
 | TVPI | 2.11x | 2.11x |
 | KS-PME | 1.07x | 0.94x |
 | Direct Alpha | 1.26% | −0.99% |
-| Funding trough per 100 committed | −71.84 | −78.11 |
-| Terminal NAV | 0.00 | 0.00 |
+| Lowest point of cumulative cash flow | −71.84 | −78.11 |
 
-The independent check solves XIRR via Newton iteration and uses annual benchmark returns to reproduce quarter-end index levels. It compares every net cash flow, cumulative cash flow and benchmark level, and confirms that the delay shifts all distributions by four quarters. The delayed path has no interim NAV estimate.
+The base-case XIRR is almost exactly the 15% growth rate in the model, which is what you would expect: there are no fees, and all value eventually comes back as cash. Delaying distributions keeps the amounts the same but pays each one a year later, so the return falls.
 
-On the Portfolio & Vintage page, select 2022 to check median DPI of 0.24x for 12 private debt observations and 0.02x for 32 private equity observations. Distribution Timing should display a −2.56 percentage-point XIRR change. The report definition files pass Microsoft’s JSON schemas, and the semantic model loads in Microsoft Analysis Services. Opening and refreshing the report in Power BI Desktop still need a Windows check.
+A separate check recalculates XIRR with Newton's method, rebuilds the S&P 500 index levels from annual returns, and confirms that every distribution moved by exactly four quarters. The same figures are rebuilt with Excel formulas in [the XIRR workbook](../outputs/Cash_Flow_XIRR_Check.xlsx).
 
-[GitHub Actions](https://github.com/bx-zhou315/private-fund-performance/actions?query=branch%3Acalpers-powerbi) rebuilds the original Python outputs, runs their tests, reconciles all PostgreSQL exports and checks the semantic-model definition.
+## Checking the report
+
+On the Portfolio & Vintage page, select 2022: median DPI should be 0.24x for private debt (12 funds) and 0.02x for private equity (32 funds). The Distribution Timing page should show a −2.56 percentage-point change in XIRR.
+
+The report files pass Microsoft's JSON schemas and the semantic model loads in Microsoft Analysis Services. I have not yet opened and refreshed it in Power BI Desktop on Windows.
+
+[GitHub Actions](https://github.com/bx-zhou315/private-fund-performance/actions) reruns all of this on every change: the Python outputs and tests, the PostgreSQL exports compared row by row with Python, and the Power BI model check.

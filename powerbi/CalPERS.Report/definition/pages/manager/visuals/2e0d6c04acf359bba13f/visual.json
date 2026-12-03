@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Peer quartiles require eight eligible funds. Early-life funds stay visible for context and have no peer rank.",
+                    "value": "Quartiles are shown only for groups of at least eight funds. Young funds are shown but not ranked.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

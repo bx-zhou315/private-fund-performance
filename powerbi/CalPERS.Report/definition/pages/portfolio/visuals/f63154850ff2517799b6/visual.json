@@ -104,7 +104,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reported multiple reconciliation and usable IRR coverage'"
+                  "Value": "'Multiples checked against CalPERS and IRRs available'"
                 }
               }
             },
